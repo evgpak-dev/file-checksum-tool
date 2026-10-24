@@ -1,34 +1,8 @@
-# -
+# File Checksum Tool
 
-A minimal Electron application with JavaScript
+Настольное приложение, созданное с использованием **Electron** и **Vite** для вычисления и проверки хэшей файлов (контрольных сумм) на целостность данных.
 
-## Recommended IDE Setup
-
-- [VSCode](https://code.visualstudio.com/) + [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) + [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
-
-## Project Setup
-
-### Install
-
-```bash
-$ npm install
-```
-
-### Development
-
-```bash
-$ npm run dev
-```
-
-### Build
-
-```bash
-# For windows
-$ npm run build:win
-
-# For macOS
-$ npm run build:mac
-
-# For Linux
-$ npm run build:linux
-```
+- **Runtime:** [Electron](https://www.electronjs.org/)
+- **Bundler:** [Vite](https://vitejs.dev/) / [electron-vite](https://electron-vite.org/)
+- **Core Engine:** Node.js native `crypto` module
+- **Language:** JavaScript

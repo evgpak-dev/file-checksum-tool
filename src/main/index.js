@@ -1,7 +1,37 @@
-import { app, shell, BrowserWindow, ipcMain } from 'electron'
-import { join } from 'path'
+import { app, shell, BrowserWindow, ipcMain, dialog } from 'electron'
+import { join } from 'node:path'
+import path from 'node:path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import icon from '../../resources/icon.png?asset'
+import fs from 'node:fs'
+import crypto from 'node:crypto'
+
+ipcMain.handle('select-and-hash-file', async () => {
+  try {
+    // 1. Open file dialog
+    const { canceled, filePaths } = await dialog.showOpenDialog({
+      properties: ['openFile']
+    })
+
+    if (canceled || filePaths.length === 0) {
+      return null // User cancelled the dialog
+    }
+
+    const filePath = filePaths[0]
+    const fileName = path.basename(filePath)
+    const stats = fs.statSync(filePath)
+    const fileSize = stats.size
+
+    // 2. Read and hash the file
+    const fileBuffer = await fs.promises.readFile(filePath)
+    const hash = crypto.createHash('sha256').update(fileBuffer).digest('hex')
+
+    // Return the result back to renderer
+    return { filePath, fileName, hash, fileSize }
+  } catch (err) {
+    console.error('Error in main process:', err)
+    throw err
+  }
+})
 
 function createWindow() {
   // Create the browser window.
@@ -10,7 +40,6 @@ function createWindow() {
     height: 670,
     show: false,
     autoHideMenuBar: true,
-    ...(process.platform === 'linux' ? { icon } : {}),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false
@@ -49,9 +78,6 @@ app.whenReady().then(() => {
     optimizer.watchWindowShortcuts(window)
   })
 
-  // IPC test
-  ipcMain.on('ping', () => console.log('pong'))
-
   createWindow()
 
   app.on('activate', function () {
@@ -69,6 +95,3 @@ app.on('window-all-closed', () => {
     app.quit()
   }
 })
-
-// In this file you can include the rest of your app's specific main process
-// code. You can also put them in separate files and require them here.
