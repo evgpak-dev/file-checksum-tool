@@ -2,39 +2,55 @@
 <html>
   <head>
     <meta charset="UTF-8" />
-    <title>Electron</title>
+    <title>File Checksum Tool</title>
     <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
     />
-
-    <link href="./assets/main.css" type="text/css" rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/main.css">
   </head>
 
   <body>
-    <div id="app">
-      <img alt="logo" class="logo" src="./assets/electron.svg" />
-      <div class="creator">Powered by electron-vite</div>
-      <div class="text">
-        Build an Electron app with
-        <span class="js">JavaScript</span>
-      </div>
-      <p class="tip">Please try pressing <code>F12</code> to open the devTool</p>
+    <div class="container">
+      <h1>File Checksum Verifier</h1>
+      <p class="subtitle">
+        Select a file to inspect its size and calculate its cryptographic hash.
+      </p>
+
       <div class="actions">
-        <div class="action">
-          <a href="https://electron-vite.org/" target="_blank" rel="noreferrer">Documentation</a>
-        </div>
-        <div class="action">
-          <a id="ipcHandler" target="_blank" rel="noreferrer">Send IPC</a>
-        </div>
+        <button id="select-btn" class="btn primary">Choose File...</button>
       </div>
 
-      <ul class="versions">
-        <li class="electron-version"></li>
-        <li class="chrome-version"></li>
-        <li class="node-version"></li>
-      </ul>
+      <div id="loader" class="loader hidden">
+        <div class="spinner"></div>
+        <p>Reading file and calculating hash...</p>
+      </div>
+
+      <div id="result-card" class="card hidden">
+        <div class="field">
+          <label>File Name</label>
+          <span id="file-name">-</span>
+        </div>
+
+        <div class="field">
+          <label>File Size</label>
+          <span id="file-size">-</span>
+        </div>
+
+        <div class="field">
+          <label>File Path</label>
+          <span id="file-path">-</span>
+        </div>
+
+        <div class="field highlight">
+          <label>File Checksum</label>
+          <div class="hash-row">
+            <code id="hash-result">-</code>
+            <button id="copy-btn" class="btn small" title="Copy hash">Copy</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <script type="module" src="./src/renderer.js"></script>
