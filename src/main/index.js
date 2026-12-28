@@ -21,12 +21,13 @@ ipcMain.handle('select-and-hash-file', async () => {
     const stats = fs.statSync(filePath)
     const fileSize = stats.size
 
-    // 2. Read and hash the file
+    // 2. Read and hashes the file
     const fileBuffer = await fs.promises.readFile(filePath)
-    const hash = crypto.createHash('sha256').update(fileBuffer).digest('hex')
+    const hashSHA256 = crypto.createHash('sha256').update(fileBuffer).digest('hex')
+    const hashMD5 = crypto.createHash('md5').update(fileBuffer).digest('hex')
 
     // Return the result back to renderer
-    return { filePath, fileName, hash, fileSize }
+    return { filePath, fileName, hashSHA256, hashMD5, fileSize }
   } catch (err) {
     console.error('Error in main process:', err)
     throw err

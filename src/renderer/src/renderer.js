@@ -5,8 +5,9 @@ const loader = document.querySelector('#loader')
 const fileNameEl = document.querySelector('#file-name')
 const fileSizeEl = document.querySelector('#file-size')
 const filePathEl = document.querySelector('#file-path')
-const hashResultEl = document.querySelector('#hash-result')
-const copyBtn = document.querySelector('#copy-btn')
+const sha256HashResultEl = document.querySelector('#sha256-hash-result')
+const md5HashResultEl = document.querySelector('#md5-hash-result')
+// const copyBtn = document.querySelector('#copy-btn')
 
 function formatBytes(bytes) {
   if (bytes === 0) return '0 Bytes'
@@ -28,7 +29,8 @@ selectBtn.addEventListener('click', async () => {
       fileNameEl.textContent = result.fileName
       fileSizeEl.textContent = formatBytes(result.fileSize)
       filePathEl.textContent = result.filePath
-      hashResultEl.textContent = result.hash
+      sha256HashResultEl.textContent = result.hashSHA256
+      md5HashResultEl.textContent = result.hashMD5
       resultCard.classList.remove('hidden')
     }
   } catch (err) {
@@ -39,13 +41,13 @@ selectBtn.addEventListener('click', async () => {
   }
 })
 
-copyBtn.addEventListener('click', async () => {
-  const hash = hashResultEl.textContent
-  if (!hash || hash === '-') return
+// copyBtn.addEventListener('click', async () => {
+//   const hash = sha256HashResultEl.textContent
+//   if (!hash || hash === '-') return
 
-  await navigator.clipboard.writeText(hash)
-  copyBtn.textContent = 'Copied!'
-  setTimeout(() => {
-    copyBtn.textContent = 'Copy'
-  }, 1500)
-})
+//   await navigator.clipboard.writeText(hash)
+//   copyBtn.textContent = 'Copied!'
+//   setTimeout(() => {
+//     copyBtn.textContent = 'Copy'
+//   }, 1500)
+// })
