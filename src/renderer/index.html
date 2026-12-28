@@ -44,10 +44,17 @@
         </div>
 
         <div class="field highlight">
-          <label>File Checksum</label>
+          <label>File Checksums</label>
+          <label>SHA256</label>
           <div class="hash-row">
-            <code id="hash-result">-</code>
-            <button id="copy-btn" class="btn small" title="Copy hash">Copy</button>
+            <code id="sha256-hash-result">-</code>
+            <button data-id="copy-sha256-hash" class="btn small" title="Copy hash">Copy</button>
+          </div>
+
+          <label>MD5</label>
+          <div class="hash-row">
+            <code id="md5-hash-result">-</code>
+            <button data-id="copy-md5-hash" class="btn small" title="Copy hash">Copy</button>
           </div>
         </div>
       </div>
